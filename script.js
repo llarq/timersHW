@@ -36,15 +36,16 @@ const timeStartElSecond = document.getElementById('timeStartBtnSecond');
 
 let timeLeftSecond = 30000;
 let timerIdSecond;
+let isRunningSecond = false
 
 timeStartElSecond.addEventListener("click", onTimerStartSecond);
 
 function onTimerStartSecond() {
-  if (isRunning === true) {
+  if (isRunningSecond === true) {
     return;
   };
   
-  isRunning = true;
+  isRunningSecond = true;
   timeLeftSecond = 30000;
   timeStartElSecond.disabled = true;
 
@@ -59,7 +60,7 @@ function onTimerStartSecond() {
       clearInterval(timerIdSecond)
       timeStartElSecond.disabled = false;
       timeLeftElSecond.style.color = 'black'
-      isRunning = false;
+      isRunningSecond = false;
     }
   }, 10)
 }
